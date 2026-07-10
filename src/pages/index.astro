@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/home/Hero.vue';
+import CategoryGrid from '../components/home/CategoryGrid.vue';
+import FeaturedPost from '../components/home/FeaturedPost.vue';
+import PostList from '../components/home/PostList.vue';
+import { readingTime } from '../consts';
+
+const allPosts = await getCollection('posts');
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const featuredPost = sortedPosts.find((p) => p.data.featured) || sortedPosts[0];
+const recentPosts = sortedPosts.filter((p) => p.slug !== featuredPost?.slug).slice(0, 6);
+---
+
+<Layout>
+  <Hero client:load />
+  <CategoryGrid client:load />
+  {
+    featuredPost && (
+      <FeaturedPost
+        post={{
+          slug: featuredPost.slug,
+          ...featuredPost.data,
+          readingTime: readingTime(featuredPost.body),
+        }}
+        client:load
+      />
+    )
+  }
+  <PostList
+    posts={recentPosts.map((p) => ({
+      slug: p.slug,
+      ...p.data,
+      readingTime: readingTime(p.body),
+    }))}
+    showViewAll
+    client:load
+  />
+</Layout>

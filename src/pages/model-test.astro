@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ModelTestTabs from '../components/model-test/ModelTestTabs.vue';
+---
+
+<Layout title="模型测试中心" description="模型对比与提示词测试">
+  <div class="pt-28 pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-8">
+      <h1 class="text-3xl font-bold text-slate-900 mb-2">模型测试中心</h1>
+      <p class="text-slate-500">对比不同模型输出，或测试不同提示词的效果</p>
+    </div>
+
+    <ModelTestTabs client:load />
+  </div>
+</Layout>

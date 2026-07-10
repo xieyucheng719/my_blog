@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PostList from '../../components/home/PostList.vue';
+import { readingTime, getCategoryById, CATEGORIES } from '../../consts';
+
+const allPosts = await getCollection('posts');
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const posts = sortedPosts.map((p) => ({
+  slug: p.slug,
+  ...p.data,
+  readingTime: readingTime(p.body),
+}));
+---
+
+<Layout title="全部文章" description="浏览所有 AI 学习笔记">
+  <div class="pt-28 pb-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <h1 class="text-3xl font-bold text-slate-900 mb-2">全部文章</h1>
+        <p class="text-slate-500">共 {posts.length} 篇文章</p>
+      </div>
+
+      <PostList posts={posts} client:load />
+    </div>
+  </div>
+</Layout>
